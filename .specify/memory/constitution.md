@@ -1,50 +1,35 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# OpenNodeCAD Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Fast Feedback (Non-Negotiable)
+Preview interactions must feel instant. Any change that would push typical preview latency beyond 150 ms requires mitigation before merge.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Pure DAG Semantics
+Graphs model deterministic, side-effect-free nodes. Hidden state, implicit globals, or order-dependent behavior are prohibited.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Worker-First Evaluation
+All geometry computation executes off the main thread. The UI only consumes typed-array payloads delivered via transferables.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Local-First Delivery
+The application must run fully offline in stock browsers. Persistence lives in IndexedDB/local storage; no backend dependencies.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Spec Synchronization (Non-Negotiable)
+Specs and plans are living artifacts. Every meaningful change to behavior, scope, or workflow must update `.specify/memory/spec.md` and `.specify/memory/plan.md` within the same work session.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Delivery Standards
+- Maintain deterministic builds: identical graphs and params yield byte-identical meshes.
+- Favor small, composable nodes over multi-purpose blocks.
+- Keep the node registry whitelisted and versioned; no dynamic code loading.
+- Preserve viewer ergonomics: Orbit controls, grid, axes, and sensible camera framing are mandatory.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Workflow
+- Begin work by reviewing the constitution, spec, and plan; adjust the latter two before coding when scope shifts.
+- Use the plan to track phases and active tasks; close the loop with test evidence or follow-up actions.
+- Document latency impacts and performance notes for every feature.
+- Push undo/redo coverage, persistence checks, and export validation alongside functional changes.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes ad-hoc practices. Amendments require explicit updates to spec and plan plus a documented rationale. Violations must be rectified before feature acceptance.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-10-06 | **Last Amended**: 2025-10-06
