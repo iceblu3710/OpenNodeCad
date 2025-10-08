@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type {
   ExportFormat,
@@ -20,7 +20,7 @@ import { Viewer } from '../renderer/viewer'
 import NodeEditor from './NodeEditor'
 import PropertyPanel from './PropertyPanel'
 
-type AppStatus = 'booting' | 'loading' | 'ready' | 'error'
+type AppStatus = 'booting' | 'loading' | 'ready' | 'error' | 'idle'
 
 export const App = () => {
   const viewportRef = useRef<HTMLDivElement | null>(null)
@@ -268,7 +268,7 @@ export const App = () => {
               />
             </>
           ) : (
-            <div className="app__loading">Loading graph…</div>
+            <div className="app__loading">Loading graph...</div>
           )}
         </aside>
       </main>
@@ -277,3 +277,7 @@ export const App = () => {
 }
 
 export default App
+
+
+
+
